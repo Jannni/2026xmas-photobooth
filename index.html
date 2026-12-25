@@ -36,6 +36,19 @@ li::marker{color:var(--red);font-weight:700}
 #result{display:block;max-width:100%;max-height:68vh;margin:auto}
 [hidden]{display:none!important}
 input{accent-color:var(--red)}
+#types button{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;text-align:left}
+.thumbs{display:flex;gap:8px;align-items:center;pointer-events:none}
+.thumbs img{height:118px;width:auto;display:block;background:#fff}
+.thumbs.t1{flex-direction:column;gap:6px}.thumbs.t1 img{height:auto;width:170px}
+#shoot.on{height:100vh;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding:8px 14px;gap:6px;overflow:hidden}
+#shoot h2{font-size:16px}
+#shoot .view{flex:1;min-height:0;width:100%}
+#shoot #view{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;border:0;border-radius:0}
+#shoot #msg{font-size:12px;min-height:1.6em;line-height:1.6}
+#shoot button{padding:6px 10px;font-size:14px}
+.opts{display:flex;gap:10px}.seg{flex:1;display:flex;gap:4px}.seg button{flex:1}
+#shoot label{display:flex;align-items:center;gap:10px;font-size:14px}#shoot label input{flex:1;min-width:0}
+.act{display:flex;gap:10px}#shoot .act .main{flex:1;font-size:18px;padding:10px}
 </style>
 </head>
 <body>
@@ -64,11 +77,9 @@ input{accent-color:var(--red)}
   <h2 id="progress"></h2>
   <div class="view"><canvas id="view" width="800" height="600"></canvas><div id="count" aria-live="assertive"></div></div>
   <p id="msg"></p>
-  <div class="row"><button id="bw0" aria-pressed="true">彩色</button><button id="bw1" aria-pressed="false">黑白底片</button></div>
-  <div class="row"><button id="wide0" aria-pressed="true">一般</button><button id="wide1" aria-pressed="false">廣角</button></div>
-  <label>美顏強度 <input id="beauty" type="range" min="0" max="100" value="40" style="width:100%"></label>
-  <button class="main" id="snap">拍照</button>
-  <button id="back">重選框</button>
+  <div class="opts"><div class="seg"><button id="bw0" aria-pressed="true">彩色</button><button id="bw1" aria-pressed="false">黑白</button></div><div class="seg"><button id="wide0" aria-pressed="true">一般</button><button id="wide1" aria-pressed="false">廣角</button></div></div>
+  <label>美顏<input id="beauty" type="range" min="0" max="100" value="40"></label>
+  <div class="act"><button id="back">重選框</button><button class="main" id="snap">拍照</button></div>
 </section>
 
 <section id="done">
@@ -110,7 +121,7 @@ function showType(t){
   if(t!==null){[...$('list').children].forEach(c=>c.hidden=FRAMES[c.dataset.i].type!==t);pick(t*2);}
 }
 TYPES.forEach((n,t)=>{
-  const b=document.createElement('button');b.innerHTML=`${n}<small>2 款可選</small>`;
+  const b=document.createElement('button');b.innerHTML=`<span>${n}<small>2 款可選</small></span><span class="thumbs t${t}">${FRAMES.filter(f=>f.type===t).map(f=>`<img alt="${f.name}" src="${f.src}">`).join('')}</span>`;
   b.onclick=()=>showType(t);$('types').append(b);
 });
 FRAMES.forEach((f,i)=>{
